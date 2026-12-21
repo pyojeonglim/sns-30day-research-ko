@@ -48,6 +48,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+
       - name: Install uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
 
@@ -86,6 +87,7 @@ jobs:
             echo "dry_run=true" >> "${GITHUB_OUTPUT}"
             exit 0
           fi
+
           uv run python .github/scripts/prepare_release.py "${ARGS[@]}"
           uv lock --check
           VERSION="$(python3 .github/scripts/read_manifest_version.py pyproject.toml < pyproject.toml)"
@@ -108,6 +110,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "${BOT_EMAIL}"
           git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${REPOSITORY}.git"
+
           mapfile -t LOCKSTEP_PATHS < <(python3 .github/scripts/read_manifest_version.py --list-paths)
           git add -- CHANGELOG.md changelog.d "${LOCKSTEP_PATHS[@]}"
           git status --short
@@ -188,5 +191,3 @@ jobs:
               printf '\n'
             } >> "${GITHUB_STEP_SUMMARY}"
           fi
-
-
